@@ -1,0 +1,64 @@
+{
+  "name": "portlobby",
+  "mcpName": "io.github.apexhive-hq/portlobby",
+  "version": "1.0.0",
+  "description": "Local-first multi-port service lobby dashboard with one-click start/stop, bundled AI Agent SKILL.md, and stdio MCP server.",
+  "license": "MIT",
+  "author": "ApexHive Labs <apexhive.hq@proton.me>",
+  "homepage": "https://github.com/apexhive-hq/portlobby",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apexhive-hq/portlobby.git"
+  },
+  "bugs": {
+    "url": "https://github.com/apexhive-hq/portlobby/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "bin": {
+    "portlobby": "dist/src/cli.js",
+    "portlobby-mcp": "dist/src/mcp-bin.js"
+  },
+  "files": [
+    "dist/src",
+    "skills",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "server.json"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "build:prod": "node scripts/build-prod.mjs",
+    "test": "tsc && node --test --test-reporter=spec dist/tests/*.test.js",
+    "test:e2e": "tsc && node scripts/e2e.mjs"
+  },
+  "keywords": [
+    "localhost",
+    "dashboard",
+    "service-manager",
+    "ports",
+    "ai-agents",
+    "agentskills",
+    "skill-md",
+    "mcp",
+    "local-first",
+    "mit-license"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}
